@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b1a">
+  <title>ROCKET DODGER – Space Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">▲</span>
+        <div>
+          <p class="eyebrow">ORBITAL TRAINING // 07</p>
+          <h1>ROCKET DODGER</h1>
+          <p class="game-subtitle">Space Adventure</p>
+        </div>
+      </div>
+
+      <div class="hud" aria-live="polite">
+        <div class="hud-card">
+          <span class="hud-label">Level</span>
+          <strong id="levelDisplay">01</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Score</span>
+          <strong id="score">0000</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">High Score</span>
+          <strong id="bestScore">0000</strong>
+        </div>
+        <div class="hud-card timer-card">
+          <span class="hud-label">Time</span>
+          <strong id="countdownTimer">00:45</strong>
+        </div>
+        <div class="hud-card health-card">
+          <span class="hud-label">Hull</span>
+          <div id="hearts" class="hearts" aria-label="3 health points">
+            <span>♥</span><span>♥</span><span>♥</span>
+          </div>
+        </div>
+        <button id="pauseButton" class="icon-button" type="button" aria-label="Pause game" title="Pause">
+          <span id="pauseIcon">Ⅱ</span>
+        </button>
+        <button id="restartButton" class="icon-button restart-button" type="button" aria-label="Restart game" title="Restart">↻</button>
+      </div>
+    </header>
+
+    <section id="gameFrame" class="game-frame" aria-label="Rocket Dodger main game container">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Rocket Dodger play area"></canvas>
+
+      <aside id="themeSelector" class="theme-selector" aria-label="Theme selection">
+        <p>Theme</p>
+        <div class="theme-options">
+          <button class="theme-button active" type="button" data-theme="blue" aria-label="Blue Space theme"><span class="theme-swatch blue"></span></button>
+          <button class="theme-button" type="button" data-theme="purple" aria-label="Purple Galaxy theme"><span class="theme-swatch purple"></span></button>
+          <button class="theme-button" type="button" data-theme="red" aria-label="Red Nebula theme"><span class="theme-swatch red"></span></button>
+          <button class="theme-button" type="button" data-theme="green" aria-label="Green Cosmic theme"><span class="theme-swatch green"></span></button>
+        </div>
+      </aside>
+
+      <button id="soundButton" class="sound-button" type="button" aria-label="Mute sounds" title="Sound on">♪</button>
+
+      <div id="startOverlay" class="overlay start-overlay">
+        <div class="mission-panel start-panel">
+          <p class="panel-kicker">MISSION CONTROL // SELECT OPERATION</p>
+          <h2>ROCKET DODGER</h2>
+          <p class="mission-copy">Navigate the asteroid field, collect stars and gems, and complete both space missions.</p>
+          <div class="level-info">
+            <div><strong>01</strong><span>TRAINING MISSION</span><small>45 sec · Normal asteroids</small></div>
+            <div><strong>02</strong><span>ADVANCED MISSION</span><small>60 sec · Faster meteors</small></div>
+          </div>
+          <div class="controls-guide">
+            <div><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><small>Move</small></div>
+            <div><span class="key wide">ARROWS</span><small>Move</small></div>
+            <div><span class="key wide">SPACE</span><small>Pause</small></div>
+          </div>
+          <button id="startButton" class="primary-button" type="button"><span>Start Game</span><b>→</b></button>
+        </div>
+      </div>
+
+      <div id="countdownOverlay" class="countdown-overlay hidden" aria-live="assertive"><strong id="countdownText">3</strong></div>
+
+      <div id="pauseOverlay" class="overlay hidden">
+        <div class="pause-panel">
+          <p class="panel-kicker">FLIGHT SUSPENDED</p>
+          <h2>Paused</h2>
+          <div class="screen-actions">
+            <button id="resumeButton" class="primary-button" type="button"><span>Resume</span><b>→</b></button>
+            <button id="pauseRestartButton" class="secondary-button" type="button">Restart</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="levelCompleteOverlay" class="overlay hidden">
+        <div class="mission-panel">
+          <p class="panel-kicker">MISSION ACCOMPLISHED</p>
+          <h2 id="levelCompleteTitle">Level Complete</h2>
+          <p class="mission-copy">Final Score: <strong id="levelCompleteScore">0</strong></p>
+          <button id="continueButton" class="primary-button" type="button"><span>Continue to Level 2</span><b>→</b></button>
+        </div>
+      </div>
+
+      <div id="gameOverOverlay" class="overlay hidden">
+        <div class="mission-panel">
+          <p class="panel-kicker danger">MISSION FAILED</p>
+          <h2>Game Over</h2>
+          <p class="mission-copy">Final Score: <strong id="finalScore">0</strong></p>
+          <p id="newBest" class="new-best hidden">NEW PERSONAL BEST</p>
+          <div class="screen-actions">
+            <button id="flyAgainButton" class="primary-button" type="button"><span>Restart</span><b>↻</b></button>
+            <button id="levelTwoButton" class="secondary-button hidden" type="button">Continue to Level 2</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobileControls" class="mobile-controls" aria-label="Mobile control buttons">
+        <button data-key="left" type="button" aria-label="Move left">←</button>
+        <button data-key="up" type="button" aria-label="Move up">↑</button>
+        <button data-key="down" type="button" aria-label="Move down">↓</button>
+        <button data-key="right" type="button" aria-label="Move right">→</button>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <div><span class="status-dot"></span><span id="statusText">System ready</span></div>
+      <span id="difficultyText">SECTOR 1 // CRUISE</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
